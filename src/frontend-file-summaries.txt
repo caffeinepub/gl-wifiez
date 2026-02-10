@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component that orchestrates the gl.wifiez dashboard with header, login, profile setup modal, current Wi-Fi card, and network strength viewer sections.",
+  "frontend/src/hooks/useWifiReadings.ts": "React Query hooks for managing Wi-Fi readings (get, add, clear) and user profile operations with proper actor and identity dependencies.",
+  "frontend/src/components/auth/LoginButton.tsx": "Login/logout button component with gradient styling that handles Internet Identity authentication and clears query cache on logout.",
+  "frontend/src/components/auth/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup that prompts for name with gradient branding and sparkle decorations.",
+  "frontend/src/components/layout/DashboardShell.tsx": "Layout wrapper component that provides the black background, sparkle backdrop, and overall structure for the dashboard.",
+  "frontend/src/components/branding/SparkleBackdrop.tsx": "Decorative background component that renders the sparkle overlay image and gradient effects for the gl.wifiez aesthetic.",
+  "frontend/src/components/wifi/CurrentWifiCard.tsx": "Card component displaying the latest Wi-Fi reading with SSID, signal strength progress bar, and disclaimer about manual data entry.",
+  "frontend/src/components/wifi/NetworkStrengthViewer.tsx": "Card component with form to add new Wi-Fi readings and scrollable history list showing all past readings with signal strength visualization.",
+  "frontend/src/lib/validation/wifiReading.ts": "Validation utility functions for Wi-Fi reading inputs (SSID required, signal strength 0-100 numeric range).",
+  "frontend/src/index.css": "Global styles with OKLCH color system customized for black background with blue/purple gradient theme (primary set to purple hue ~270).",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended theme tokens matching the black/blue/purple aesthetic.",
+  "frontend/index.html": "HTML entry point with app title, favicon reference to generated app icon, and root div for React mounting."
+}

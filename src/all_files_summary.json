@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko canister with access‑controlled user profiles and per‑user Wi‑Fi reading storage and retrieval.",
+  "feature_evidence.json": "Feature evidence report mapping features to frontend files, components, and test IDs.",
+  "frontend-file-summaries.txt": "Prewritten summaries describing the purpose of each frontend source file.",
+  "frontend/index.css": "Tailwind base styles and OKLCH theme tokens defining the dark gradient look.",
+  "frontend/index.html": "HTML entry point setting app metadata, favicon, and mounting the React root.",
+  "frontend/src/App.tsx": "Main React app rendering authentication flow, dashboard layout, Wi‑Fi cards, and profile setup modal.",
+  "frontend/src/components/auth/LoginButton.tsx": "Login/logout UI using Internet Identity with query cache clearing and gradient styling.",
+  "frontend/src/components/auth/ProfileSetupModal.tsx": "Modal for first‑time users to enter and save their display name.",
+  "frontend/src/components/branding/SparkleBackdrop.tsx": "Decorative backdrop with gradients and sparkle overlay imagery.",
+  "frontend/src/components/layout/DashboardShell.tsx": "Layout wrapper applying dark theme and sparkle backdrop around dashboard content.",
+  "frontend/src/components/wifi/CurrentWifiCard.tsx": "Displays the latest Wi-Fi reading or prompts login, showing SSID, signal strength, and security when available.",
+  "frontend/src/components/wifi/NetworkStrengthViewer.tsx": "Provides a form to add Wi-Fi readings, view history, and clear data, with login enforcement and validation.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages the backend actor tied to the user's identity, refetching dependent queries when it changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements Internet Identity authentication, storing identity, handling login state, and providing context to the app.",
+  "frontend/src/hooks/useWifiReadings.ts": "Exposes hooks for retrieving, adding, and clearing Wi-Fi readings and managing user profiles via the backend actor.",
+  "frontend/src/index.css": "Defines Tailwind CSS layers and custom CSS variables for theme colors and layout styling.",
+  "frontend/src/lib/validation/wifiReading.ts": "Validates Wi-Fi reading inputs, ensuring SSID is present and signal strength is numeric and within range.",
+  "frontend/src/main.tsx": "Bootstraps the React app with QueryClient and InternetIdentity providers before rendering the root component.",
+  "frontend/src/utils/urlParams.ts": "Provides helpers to read URL and hash parameters, store/retrieve them in sessionStorage, and clear values for persistent navigation state management.",
+  "frontend/tailwind.config.js": "Configures Tailwind with dark mode, custom colors, animations, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Defines the project’s current build state, feature set, requirements, and image asset needs for the gl.wifiez app."
+}

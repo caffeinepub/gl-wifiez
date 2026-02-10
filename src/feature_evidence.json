@@ -1,0 +1,111 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-gl-wifiez-app-ui-as-a-cohesive-dashboard-with-a-black-background-blue-purple-gradient-accents-and-decorative-sparkles-and-keep-all-user-facing-text-in-english",
+      "featureTitle": "Create the gl.wifiez app UI as a cohesive dashboard with a black background, blue/purple gradient accents, and decorative ✦ sparkles, and keep all user-facing text in English.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/DashboardShell.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-current-wi-fi-section-that-only-displays-information-explicitly-provided-by-the-user-e-g-ssid-name-and-signal-strength-with-clear-copy-indicating-the-app-cannot-automatically-read-device-wi-fi-details-in-the-browser",
+      "featureTitle": "Implement a 'Current Wi‑Fi' section that only displays information explicitly provided by the user (e.g., SSID/name and signal strength), with clear copy indicating the app cannot automatically read device Wi‑Fi details in the browser.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/wifi/CurrentWifiCard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-network-strength-viewer-that-visualizes-signal-strength-over-time-based-on-user-entered-readings-including-an-input-form-to-add-a-new-reading-and-a-history-view",
+      "featureTitle": "Add a 'Network Strength Viewer' that visualizes signal strength over time based on user-entered readings, including an input form to add a new reading and a history view.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/wifi/NetworkStrengthViewer.tsx",
+        "frontend/src/lib/validation/wifiReading.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-connect-the-dashboard-ui-to-the-backend-using-the-existing-internet-identity-flow-and-react-query-for-loading-mutating-readings-including-loading-empty-error-states",
+      "featureTitle": "Connect the dashboard UI to the backend using the existing Internet Identity flow and React Query for loading/mutating readings, including loading/empty/error states.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useWifiReadings.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-for-the-app-s-sparkle-aesthetic-and-app-icon-and-render-them-from-frontend-public-assets-generated-do-not-serve-images-through-the-backend",
+      "featureTitle": "Add generated static image assets for the app’s sparkle aesthetic and app icon, and render them from frontend/public/assets/generated (do not serve images through the backend).",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/branding/SparkleBackdrop.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

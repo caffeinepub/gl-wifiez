@@ -1,0 +1,160 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "gl.wifiez dashboard (user-entered Wi‑Fi + signal strength history)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a single cohesive dashboard UI with black base, blue/purple gradient accents, decorative ✦ sparkles, consistent styling, and English-only copy.",
+      "acceptanceCriteria": [
+        "The main screen presents a single dashboard layout (not separate disjoint pages) with a black base, blue/purple gradient highlights, and visible ✦ decorative elements.",
+        "App title/name 'gl.wifiez' is shown in the UI.",
+        "All visible UI strings are in English.",
+        "Design is consistent across components (cards, buttons, typography)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main single-screen dashboard layout (header + content sections) that displays the app name 'gl.wifiez' and applies the cohesive black/blue/purple gradient aesthetic with ✦ decorative elements (via shared layout + components). Use shadcn-ui components (e.g., Card, Button, Input) where appropriate for consistent cards/buttons/typography. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global styling to enforce the black base theme, blue/purple gradient accents, readable text on dark background, and consistent spacing/typography across the dashboard. Ensure all styling supports the decorative sparkle/overlay visuals without reducing readability."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend theme tokens if needed (e.g., custom gradient/brand colors) to keep dashboard styling consistent across cards, buttons, and typography while preserving the existing Tailwind/shadcn setup."
+        },
+        {
+          "path": "frontend/src/components/layout/DashboardShell.tsx",
+          "operation": "create",
+          "description": "Create a reusable dashboard shell (background layer + header + content container) that enforces the cohesive layout and positions decorative ✦/sparkle visuals consistently across the screen."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add a 'Current Wi‑Fi' section that displays only user-provided SSID and signal strength, with clear disclaimers about browser limitations.",
+      "acceptanceCriteria": [
+        "The dashboard includes a 'Current Wi‑Fi' card/section showing SSID (name) and a signal strength value/indicator.",
+        "There is an on-screen note/disclaimer stating the app does not retrieve Wi‑Fi passwords and cannot automatically detect Wi‑Fi details; the user must enter them.",
+        "No UI or code path attempts to scan nearby networks or obtain passwords."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/wifi/CurrentWifiCard.tsx",
+          "operation": "create",
+          "description": "Implement the 'Current Wi‑Fi' card that renders the latest user-entered SSID and signal strength indicator, plus an explicit English disclaimer that the app cannot read device Wi‑Fi details or passwords in the browser and relies only on user inputs. Use shadcn-ui components for consistent card styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the CurrentWifiCard into the single dashboard layout and ensure it receives only user-provided data (e.g., latest reading) and displays the required disclaimer text."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement a 'Network Strength Viewer' with a validated form to add readings and a visualization/history view based on user-entered data.",
+      "acceptanceCriteria": [
+        "Users can enter an SSID and a signal strength reading (e.g., 0–100) and submit it.",
+        "The latest reading is prominently visualized (e.g., gauge/progress bar) and older readings are shown in a simple history list or lightweight chart.",
+        "The UI validates inputs (required SSID, strength must be numeric and within an allowed range)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/wifi/NetworkStrengthViewer.tsx",
+          "operation": "create",
+          "description": "Create the 'Network Strength Viewer' section containing: (1) an input form for SSID + numeric strength (0–100), (2) a prominent visualization for the latest reading (e.g., progress/gauge), and (3) a history list/lightweight chart of prior readings. Use shadcn-ui form inputs/buttons/cards where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/validation/wifiReading.ts",
+          "operation": "create",
+          "description": "Add shared frontend-only validation utilities for SSID required and signal strength numeric range checks (0–100) to keep validation consistent across the form and any other UI surfaces."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the NetworkStrengthViewer into the single dashboard layout and connect it to the readings state (backend-backed when authenticated, local-only when signed out per REQ-5)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Connect the dashboard to the backend using the existing Internet Identity flow and React Query with loading/empty/error states and a graceful signed-out experience (without modifying immutable hook files).",
+      "acceptanceCriteria": [
+        "When signed in, the dashboard loads readings from the canister and renders them.",
+        "Adding a reading updates the UI after success (via refetch or cache update).",
+        "Clear action removes readings and updates the UI.",
+        "Signed-out state is handled gracefully (prompt to sign in or show limited local-only UI), without editing any immutable hook files.",
+        "Loading and error states are visible and readable on the black/gradient theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useWifiReadings.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listing readings, adding a reading, and clearing readings by composing the existing useActor and useInternetIdentity hooks (do not modify immutable hook files). Ensure query enablement is identity/actor-aware and expose loading/empty/error states to the UI."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button by composing the existing useInternetIdentity hook and React Query's QueryClient to clear cached data on logout, per the selected authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Implement the first-login user profile prompt (name only) using backend user profile methods and React Query, per the selected authorization component guidance, and prevent modal flash by gating on actor availability. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/wifi/ReadingsDataGate.tsx",
+          "operation": "create",
+          "description": "Create a small UI gate component that: (1) prompts sign-in when signed out (optionally enabling limited local-only demo state), (2) shows readable loading/error/empty states on the dark theme, and (3) renders children with the resolved readings data when available."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate LoginButton, ProfileSetupModal, and the readings React Query hooks into the dashboard. Ensure signed-in flows fetch/mutate backend readings and update UI via refetch/cache update; ensure signed-out state is handled gracefully (prompt or local-only UI) without modifying any immutable hooks."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add generated sparkle overlay and app icon assets under frontend/public/assets/generated and render them in the UI (no backend image serving).",
+      "acceptanceCriteria": [
+        "The generated images exist under frontend/public/assets/generated and are referenced by the UI.",
+        "At least one sparkle/overlay graphic is visibly used in the dashboard background or header area.",
+        "An app icon image is added and used in the UI (e.g., header mark) and/or standard favicon pipeline if present in the template (without breaking the build)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/sparkles-overlay.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated static sparkle/star overlay asset at frontend/public/assets/generated/sparkles-overlay.dim_1600x900.png for use in the dashboard background/header."
+        },
+        {
+          "path": "frontend/public/assets/generated/glwifiez-icon.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static app icon at frontend/public/assets/generated/glwifiez-icon.dim_512x512.png for use in the dashboard header and (if applicable) favicon pipeline."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Wire the app icon into the standard favicon pipeline (if supported by the template) by referencing frontend/public/assets/generated/glwifiez-icon.dim_512x512.png in the document head, ensuring it does not break the build."
+        },
+        {
+          "path": "frontend/src/components/branding/SparkleBackdrop.tsx",
+          "operation": "create",
+          "description": "Create a branding/backdrop component that visibly renders the sparkle overlay using frontend/public/assets/generated/sparkles-overlay.dim_1600x900.png and supports the black + blue/purple gradient aesthetic. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render the sparkle overlay/backdrop and the app icon in the dashboard header (e.g., header mark) using frontend/public/assets/generated/sparkles-overlay.dim_1600x900.png and frontend/public/assets/generated/glwifiez-icon.dim_512x512.png."
+        }
+      ]
+    }
+  ]
+}

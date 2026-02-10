@@ -1,0 +1,140 @@
+{
+  "kind": "build_request",
+  "title": "Build gl.wifiez dashboard for user-provided Wi‑Fi info + signal strength history",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the gl.wifiez app UI as a cohesive dashboard with a black background, blue/purple gradient accents, and decorative ✦ sparkles, and keep all user-facing text in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-10"
+        ],
+        "quotes": [
+          "Make the background black and the foregrounds blue and purple gardient. Add some ✦",
+          "1, 3, and 4"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The main screen presents a single dashboard layout (not separate disjoint pages) with a black base, blue/purple gradient highlights, and visible ✦ decorative elements.",
+        "App title/name 'gl.wifiez' is shown in the UI.",
+        "All visible UI strings are in English.",
+        "Design is consistent across components (cards, buttons, typography)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a 'Current Wi‑Fi' section that only displays information explicitly provided by the user (e.g., SSID/name and signal strength), with clear copy indicating the app cannot automatically read device Wi‑Fi details in the browser.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-10"
+        ],
+        "quotes": [
+          "1, 3, and 4"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The dashboard includes a 'Current Wi‑Fi' card/section showing SSID (name) and a signal strength value/indicator.",
+        "There is an on-screen note/disclaimer stating the app does not retrieve Wi‑Fi passwords and cannot automatically detect Wi‑Fi details; the user must enter them.",
+        "No UI or code path attempts to scan nearby networks or obtain passwords."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a 'Network Strength Viewer' that visualizes signal strength over time based on user-entered readings, including an input form to add a new reading and a history view.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-10"
+        ],
+        "quotes": [
+          "1, 3, and 4"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can enter an SSID and a signal strength reading (e.g., 0–100) and submit it.",
+        "The latest reading is prominently visualized (e.g., gauge/progress bar) and older readings are shown in a simple history list or lightweight chart.",
+        "The UI validates inputs (required SSID, strength must be numeric and within an allowed range)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Persist per-user Wi‑Fi readings in the Motoko backend (keyed by caller principal) and expose canister methods for adding, listing, and clearing readings.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-10"
+        ],
+        "quotes": [
+          "1, 3, and 4"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides update method to add a reading (at minimum: ssid text, strength number, timestamp).",
+        "Backend provides query method to list the caller’s readings in reverse-chronological or chronological order (consistent and documented in code).",
+        "Backend provides update method to clear the caller’s readings.",
+        "Data is isolated per principal (one user cannot read another user’s readings)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Connect the dashboard UI to the backend using the existing Internet Identity flow and React Query for loading/mutating readings, including loading/empty/error states.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-10"
+        ],
+        "quotes": [
+          "1, 3, and 4"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When signed in, the dashboard loads readings from the canister and renders them.",
+        "Adding a reading updates the UI after success (via refetch or cache update).",
+        "Clear action removes readings and updates the UI.",
+        "Signed-out state is handled gracefully (prompt to sign in or show limited local-only UI), without editing any immutable hook files.",
+        "Loading and error states are visible and readable on the black/gradient theme."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add generated static image assets for the app’s sparkle aesthetic and app icon, and render them from frontend/public/assets/generated (do not serve images through the backend).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Add some ✦"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The generated images exist under frontend/public/assets/generated and are referenced by the UI.",
+        "At least one sparkle/overlay graphic is visibly used in the dashboard background or header area.",
+        "An app icon image is added and used in the UI (e.g., header mark) and/or standard favicon pipeline if present in the template (without breaking the build)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not implement or imply functionality to obtain nearby Wi‑Fi passwords or access networks without permission.",
+    "Do not attempt to scan nearby Wi‑Fi networks or programmatically access SSID/signal strength from the user’s device via unsupported browser APIs; only use user-provided inputs.",
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo if present in the project).",
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or anything in frontend/src/components/ui; compose them instead."
+  ],
+  "nonGoals": [
+    "Showing nearby Wi‑Fi passwords.",
+    "Automatically detecting the currently connected Wi‑Fi SSID or signal strength from the browser/device.",
+    "Real-time monitoring or background polling of signal strength.",
+    "Any third-party auth provider other than Internet Identity."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Sparkle/star overlay on black background, subtle and futuristic (sparkles-overlay.dim_1600x900.png)",
+      "Minimal app icon: stylized '✦' with blue-to-purple gradient on black (glwifiez-icon.dim_512x512.png)"
+    ],
+    "edits": []
+  }
+}

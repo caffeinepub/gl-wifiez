@@ -1,0 +1,77 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T12:22:57.196Z",
+  "summary": "The diff implements most of the requested gl.wifiez dashboard: a single black/gradient dashboard UI with sparkle backdrop, a 'Current Wi‑Fi' card with manual-entry disclaimer, a 'Network Strength Viewer' with form/validation, and React Query hooks wired to a Motoko backend that stores readings per-caller and supports add/list/clear. However, the diff also introduces unrequested user profile + access-control/admin-token features, and it does not provide clear evidence that the required generated image assets actually exist under frontend/public/assets/generated (even though the UI references them).",
+  "missing_requirements": [
+    {
+      "id": "REQ-6",
+      "requirement": "Add generated static image assets under frontend/public/assets/generated (sparkles overlay + app icon) and reference them from the UI.",
+      "reason": "UI references the images, but the diff summary does not show the actual generated image files under frontend/public/assets/generated. The diff indicates 1 omitted added file due to limits, which is insufficient evidence that both required images exist at the specified paths.",
+      "evidence": [
+        "frontend/src/App.tsx (references /assets/generated/glwifiez-icon.dim_512x512.png)",
+        "frontend/src/components/branding/SparkleBackdrop.tsx (references /assets/generated/sparkles-overlay.dim_1600x900.png)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile system (get/save user profile) and a first-time 'ProfileSetupModal' flow.",
+      "reason": "The BuildRequest focuses on user-provided Wi‑Fi readings and history; it does not request any user profile/name functionality or setup modal.",
+      "evidence": [
+        "backend/main.mo (UserProfile type; getCallerUserProfile/getUserProfile/saveCallerUserProfile methods)",
+        "frontend/src/components/auth/ProfileSetupModal.tsx",
+        "frontend/src/App.tsx (uses useGetCallerUserProfile and renders ProfileSetupModal)"
+      ]
+    },
+    {
+      "description": "Custom authorization/access control initialization with admin token via URL parameter and secret initialization method call.",
+      "reason": "The BuildRequest requires per-user isolation keyed by caller principal, but does not request an admin token mechanism, secret-based access-control initialization, or additional authorization framework.",
+      "evidence": [
+        "backend/main.mo (imports MixinAuthorization/AccessControl; permission checks; Runtime.trap Unauthorized)",
+        "frontend/src/hooks/useActor.ts (calls actor._initializeAccessControlWithSecret(adminToken); reads caffeineAdminToken)",
+        "frontend/src/utils/urlParams.ts (URL/session parameter utilities used for token extraction)"
+      ]
+    },
+    {
+      "description": "Recording and displaying a 'security' field (e.g., WPA2) as part of each network reading.",
+      "reason": "REQ-3/REQ-4 only require SSID, strength, and timestamp at minimum; security type capture/display is not requested.",
+      "evidence": [
+        "backend/main.mo (Network type includes security : Text; WiFiReading includes networks : [Network])",
+        "frontend/src/components/wifi/NetworkStrengthViewer.tsx (state 'security', default 'WPA2', sends security in networks[0])",
+        "frontend/src/components/wifi/CurrentWifiCard.tsx (renders Security when present)"
+      ]
+    },
+    {
+      "description": "Footer marketing link attribution to caffeine.ai and a 'Built with ♥' message.",
+      "reason": "Not requested in the BuildRequest requirements/AC; adds extra branding content.",
+      "evidence": [
+        "frontend/src/App.tsx (footer with caffeine.ai link and heart symbol)"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/branding/SparkleBackdrop.tsx",
+    "frontend/src/components/layout/DashboardShell.tsx",
+    "frontend/src/components/wifi/CurrentWifiCard.tsx",
+    "frontend/src/components/wifi/NetworkStrengthViewer.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useWifiReadings.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/validation/wifiReading.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

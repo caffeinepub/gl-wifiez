@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build \"gl.wifiez\": a simple, stylish app with a black background, blue/purple gradient accents, and ✦ decorations, featuring (1) info about the currently connected Wi‑Fi only and (4) a network signal strength viewer, presented in an aesthetic dashboard (3).",
+  "architectural_notes": [
+    "App must not attempt to retrieve or display nearby Wi‑Fi passwords; only show information available for the currently connected network and permitted signal metrics."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Sparkle/star overlay on black background, subtle and futuristic (sparkles-overlay.dim_1600x900.png)\n- Minimal app icon: stylized '✦' with blue-to-purple gradient on black (glwifiez-icon.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-gl-wifiez-app-ui-as-a-cohesive-dashboard-with-a-black-background-blue-purple-gradient-accents-and-decorative-sparkles-and-keep-all-user-facing-text-in-english",
+      "title": "Create the gl.wifiez app UI as a cohesive dashboard with a black background, blue/purple gradient accents, and decorative ✦ sparkles, and keep all user-facing text in English.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-current-wi-fi-section-that-only-displays-information-explicitly-provided-by-the-user-e-g-ssid-name-and-signal-strength-with-clear-copy-indicating-the-app-cannot-automatically-read-device-wi-fi-details-in-the-browser",
+      "title": "Implement a 'Current Wi‑Fi' section that only displays information explicitly provided by the user (e.g., SSID/name and signal strength), with clear copy indicating the app cannot automatically read device Wi‑Fi details in the browser.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-network-strength-viewer-that-visualizes-signal-strength-over-time-based-on-user-entered-readings-including-an-input-form-to-add-a-new-reading-and-a-history-view",
+      "title": "Add a 'Network Strength Viewer' that visualizes signal strength over time based on user-entered readings, including an input form to add a new reading and a history view.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-connect-the-dashboard-ui-to-the-backend-using-the-existing-internet-identity-flow-and-react-query-for-loading-mutating-readings-including-loading-empty-error-states",
+      "title": "Connect the dashboard UI to the backend using the existing Internet Identity flow and React Query for loading/mutating readings, including loading/empty/error states.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-for-the-app-s-sparkle-aesthetic-and-app-icon-and-render-them-from-frontend-public-assets-generated-do-not-serve-images-through-the-backend",
+      "title": "Add generated static image assets for the app’s sparkle aesthetic and app icon, and render them from frontend/public/assets/generated (do not serve images through the backend).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create app \"gl.wifiez\" with black background, blue/purple gradient foreground accents, and ✦ decorative elements",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Show info for currently connected Wi‑Fi only (e.g., SSID and signal strength)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Aesthetic dashboard view combining the app’s Wi‑Fi info and visuals",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Network strength viewer (signal strength display)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Persist per-user Wi‑Fi readings in the Motoko backend (keyed by caller principal) and expose canister methods for adding, listing, and clearing readings.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "gl.wifiez",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
